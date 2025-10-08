@@ -1,0 +1,71 @@
+enum Direction { north, east, south, west }
+
+void main() {
+  // Initial position {7, 3} and facing north
+  int x = 7;
+  int y = 3;
+  Direction direction = Direction.north;
+
+  // Example instruction sequence
+  const instructions = "RAALAL";
+
+  // Process the instructions and get the final position and direction
+  for (int i = 0; i < instructions.length; i++) {
+    
+    switch (instructions[i]) {
+      case 'R':
+        direction = turnRight(direction);
+        break;
+      case 'L':
+        direction = turnLeft(direction);
+        break;
+      case 'A':
+        switch (direction) {
+          case Direction.north:
+            y += 1;
+            break;
+          case Direction.east:
+            x += 1;
+            break;
+          case Direction.south:
+            y -= 1;
+            break;
+          case Direction.west:
+            x -= 1;
+            break;
+        }
+        break;
+    }
+  }
+
+
+  // Print the final position and direction
+  print("Final position: {$x, $y}");
+  print("Facing: ${direction.name}");
+}
+
+    Direction turnRight(Direction dir) {
+  switch (dir) {
+    case Direction.north:
+      return Direction.east;
+    case Direction.east:
+      return Direction.south;
+    case Direction.south:
+      return Direction.west;
+    case Direction.west:
+      return Direction.north;
+  }
+  }
+
+  Direction turnLeft(Direction dir) {
+  switch (dir) {
+    case Direction.north:
+      return Direction.west;
+    case Direction.west:
+      return Direction.south;
+    case Direction.south:
+      return Direction.east;
+    case Direction.east:
+      return Direction.north;
+  }
+  }
